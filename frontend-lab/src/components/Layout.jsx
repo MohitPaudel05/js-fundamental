@@ -18,8 +18,10 @@ export default function Layout() {
           >
             Home
           </NavLink>
+          {/* Moodle Part B: Prefetch on hover */}
           <NavLink
             to="/users"
+            onMouseEnter={() => import('../pages/Users.jsx')}
             className="text-muted hover:text-fg focus-visible:outline-2 focus-visible:outline-primary"
           >
             Users

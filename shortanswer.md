@@ -176,3 +176,20 @@ Redux Toolkit provides strict architectural conventions, centralized action disp
 ### 5. Bonus (+2 Marks): Optimistic Update Notes
 
 Implemented `useToggleFavorite` in `src/hooks/useUsers.js` with `onMutate` (cancels active queries, snapshots cache, applies optimistic toggle), `onError` (rolls back cache to previous snapshot on failure), and `onSettled` (invalidates queries).
+
+
+---
+
+# Assignment 1.5: Short Answers
+
+### 1. Why Vite Dev Server Starts Faster Than Webpack
+
+Webpack crawls and bundles the entire application graph before the server can start. Vite serves source files as native ES Modules (ESM) on demand without upfront bundling, and pre-bundles dependencies once using esbuild (Go). The browser only requests what is visible on the current page, ensuring instantaneous server startup.
+
+### 2. What Tree-Shaking Needs from Your Code
+
+Tree-shaking requires static ES Module syntax (`import` and `export`) so unused exports can be detected via static analysis without executing code. It also requires side-effect-free code (annotated via `"sideEffects": false` in `package.json`) so bundlers know dropping an unreferenced export will not alter runtime behavior.
+
+### 3. Why Vendor Chunks Help Caching
+
+Vendor libraries change infrequently compared to business logic. By separating `react-vendor` and `query` into distinct hashed files, clients cache them permanently (`Cache-Control: immutable`). Application updates only invalidate small feature chunks, eliminating redundant re-downloads of stable dependencies.
